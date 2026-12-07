@@ -124,11 +124,13 @@ jobs:
           cache-key: ${{ needs.common.outputs.cache-key }}
 
       - name: Validate example configurations
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           . venv/bin/activate
           for YAML in *example.yaml; do
             if [ "${{ github.event_name }}" = "pull_request" ]; then
-              sed -i "s#ref: main#ref: ${{ github.event.pull_request.head.ref }}#" $YAML
+              sed -i "s#ref: main#ref: $HEAD_REF#" $YAML
             fi
             esphome config $YAML
           done
@@ -153,11 +155,13 @@ jobs:
           cache-key: ${{ needs.common.outputs.cache-key }}
 
       - name: Compile example configurations
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
         run: |
           . venv/bin/activate
           for YAML in *example.yaml; do
             if [ "${{ github.event_name }}" = "pull_request" ]; then
-              sed -i "s#ref: main#ref: ${{ github.event.pull_request.head.ref }}#" $YAML
+              sed -i "s#ref: main#ref: $HEAD_REF#" $YAML
             fi
             esphome compile $YAML
           done
